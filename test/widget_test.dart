@@ -1,19 +1,22 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:fitweek/main.dart';
+import 'package:fitweek/utils/exercise_validator.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    await tester.pumpWidget(const MyApp());
+  group('Validacao do nome do exercicio', () {
+    test('Rejeitar nome vazio', () {
+      expect(ExerciseValidator.isValidName(''), isFalse);
+    });
 
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    test('Rejeitar nome contendo apenas espacos', () {
+      expect(ExerciseValidator.isValidName('   '), isFalse);
+    });
 
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('Aceitar nome valido', () {
+      expect(ExerciseValidator.isValidName('Supino'), isTrue);
+    });
 
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    test('Aceitar nome valido com espacos externos', () {
+      expect(ExerciseValidator.isValidName(' Supino '), isTrue);
+    });
   });
 }
