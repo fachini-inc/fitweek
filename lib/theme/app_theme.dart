@@ -90,14 +90,14 @@ class AppTheme {
         bodyMedium: TextStyle(color: textSecondary, fontSize: 14),
       ),
       switchTheme: SwitchThemeData(
-        thumbColor: MaterialStateProperty.resolveWith(
-          (states) => states.contains(MaterialState.selected)
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
               ? primaryDark
               : Colors.white,
         ),
-        trackColor: MaterialStateProperty.resolveWith(
-          (states) => states.contains(MaterialState.selected)
-              ? primaryDark.withOpacity(0.4)
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? primaryDark.withValues(alpha: 0.4)
               : border,
         ),
       ),

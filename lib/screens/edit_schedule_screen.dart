@@ -3,6 +3,7 @@ import '../models/day_plan.dart';
 import '../models/exercise.dart';
 import '../services/storage_service.dart';
 import '../theme/app_theme.dart';
+import '../utils/exercise_validator.dart';
 
 class _ExerciseControllers {
   final TextEditingController name;
@@ -98,11 +99,29 @@ class _EditScheduleScreenState extends State<EditScheduleScreen> {
   }
 
   Future<void> _save() async {
+    for (final day in _days) {
+      if (day.isRestDay) continue;
+
+      for (final exercise in day.exercises) {
+        if (!ExerciseValidator.isValidName(exercise.name.text)) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Informe o nome de todos os exercícios!'),
+            ),
+          );
+          return;
+        }
+      }
+    }
+
     final plans = _days.map((d) => d.toDayPlan()).toList();
     await _storage.saveSchedule(plans);
+
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Agenda salva com sucesso!')),
+        const SnackBar(
+          content: Text('Agenda salva com sucesso!'),
+        ),
       );
       Navigator.of(context).pop();
     }
